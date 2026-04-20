@@ -3,8 +3,8 @@
 A real-time AI meeting copilot that captures microphone audio, transcribes it continuously, and surfaces context-aware suggestions while a conversation is happening. Clicking any suggestion opens a detailed, actionable answer in a dedicated chat panel.
 
 **Video Demo:** https://www.youtube.com/watch?v=hJCMytK7xvI <br>
-**Deployed site:**
-**Repository:** [GitHub URL]
+**Deployed site:** https://live-suggestions-task.vercel.app/ <br>
+**Repository:** https://github.com/Priyanshu-2005/LiveSuggestions <br>
 
 ---
 
@@ -34,11 +34,11 @@ TwinMind Live Suggestions is a fully client-side web application built with Reac
 
 The interface follows a strict 3-column layout:
 
-| Column | Purpose |
-|--------|---------|
-| **Left -- Mic and Transcript** | Start/stop microphone recording. Timestamped transcript chunks append every ~30 seconds. Auto-scrolls to the latest entry. |
+| Column                         | Purpose                                                                                                                                                                                                                                            |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Left -- Mic and Transcript** | Start/stop microphone recording. Timestamped transcript chunks append every ~30 seconds. Auto-scrolls to the latest entry.                                                                                                                         |
 | **Center -- Live Suggestions** | Three fresh suggestion cards generated after each transcription cycle. Each card is typed (Answer, Question, Fact Check, Talking Point, Clarify, Next Step) and delivers standalone value in its preview text. Older batches remain visible below. |
-| **Right -- Chat** | Clicking a suggestion or typing a question opens a detailed, streaming response from the AI with the full transcript as context. One continuous session per page load. |
+| **Right -- Chat**              | Clicking a suggestion or typing a question opens a detailed, streaming response from the AI with the full transcript as context. One continuous session per page load.                                                                             |
 
 ---
 
@@ -65,6 +65,7 @@ During an active recording session, the transcript populates in real time on the
 ---
 
 ## Architecture
+
 ![architecture](screenshots/architecture.png)
 
 All state lives in React hooks. There is no backend, no database, and no server-side logic. The API key is stored in `localStorage` and never leaves the browser except in the `Authorization` header to Groq.
@@ -152,15 +153,15 @@ The file is named with an ISO timestamp for easy identification (e.g., `session-
 
 The settings panel exposes the following parameters, all of which take effect immediately on save:
 
-| Setting | Default | Purpose |
-|---------|---------|---------|
-| Groq API Key | (empty) | Authentication for all API calls. Stored in `localStorage`. |
-| Suggestion Prompt | See `src/utils/prompts.js` | The full prompt template used to generate the 3 suggestion cards. Includes placeholders for `{FULL_CONTEXT}` and `{RECENT_CHUNK}`. |
-| Chat System Prompt | See `src/utils/prompts.js` | The system message for chat responses. Includes a `{TRANSCRIPT}` placeholder. |
-| Click-Expand Prompt | See `src/utils/prompts.js` | The prompt template used when a suggestion card is clicked. Includes `{TYPE}`, `{PREVIEW}`, and `{TRANSCRIPT}` placeholders. |
-| Suggestion Context Window | 800 words | How many words of older transcript to include when generating suggestions. |
-| Chat Context Window | 1500 words | How many words of transcript to inject into the chat system prompt. |
-| Refresh Interval | 30 seconds | How often the transcript harvests and suggestions regenerate. |
+| Setting                   | Default                    | Purpose                                                                                                                            |
+| ------------------------- | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Groq API Key              | (empty)                    | Authentication for all API calls. Stored in `localStorage`.                                                                        |
+| Suggestion Prompt         | See `src/utils/prompts.js` | The full prompt template used to generate the 3 suggestion cards. Includes placeholders for `{FULL_CONTEXT}` and `{RECENT_CHUNK}`. |
+| Chat System Prompt        | See `src/utils/prompts.js` | The system message for chat responses. Includes a `{TRANSCRIPT}` placeholder.                                                      |
+| Click-Expand Prompt       | See `src/utils/prompts.js` | The prompt template used when a suggestion card is clicked. Includes `{TYPE}`, `{PREVIEW}`, and `{TRANSCRIPT}` placeholders.       |
+| Suggestion Context Window | 800 words                  | How many words of older transcript to include when generating suggestions.                                                         |
+| Chat Context Window       | 1500 words                 | How many words of transcript to inject into the chat system prompt.                                                                |
+| Refresh Interval          | 30 seconds                 | How often the transcript harvests and suggestions regenerate.                                                                      |
 
 ---
 
@@ -204,15 +205,15 @@ All inference uses **GPT-OSS 120B** on Groq. This model was chosen for its stron
 
 ## Tech Stack
 
-| Layer | Technology | Rationale |
-|-------|-----------|-----------|
-| UI Framework | React 19 | Component-based architecture with hooks for clean state management. |
-| Bundler | Vite 6 | Fast HMR during development, minimal configuration, native ESM support. |
-| Transcription | Groq Whisper Large V3 | Best accuracy for real-time meeting audio at low latency. |
-| LLM | Groq GPT-OSS 120B | Strong instruction-following for structured JSON output, fast inference. |
-| Audio Capture | Web MediaRecorder API | Native browser API, no dependencies needed. |
-| Styling | Vanilla CSS | Custom dark theme with design tokens, glassmorphism surfaces, and color-coded suggestion badges. No utility framework overhead. |
-| Deployment | Vercel / Netlify | Static site hosting with zero server-side requirements. |
+| Layer         | Technology            | Rationale                                                                                                                       |
+| ------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| UI Framework  | React 19              | Component-based architecture with hooks for clean state management.                                                             |
+| Bundler       | Vite 6                | Fast HMR during development, minimal configuration, native ESM support.                                                         |
+| Transcription | Groq Whisper Large V3 | Best accuracy for real-time meeting audio at low latency.                                                                       |
+| LLM           | Groq GPT-OSS 120B     | Strong instruction-following for structured JSON output, fast inference.                                                        |
+| Audio Capture | Web MediaRecorder API | Native browser API, no dependencies needed.                                                                                     |
+| Styling       | Vanilla CSS           | Custom dark theme with design tokens, glassmorphism surfaces, and color-coded suggestion badges. No utility framework overhead. |
+| Deployment    | Vercel / Netlify      | Static site hosting with zero server-side requirements.                                                                         |
 
 ---
 
